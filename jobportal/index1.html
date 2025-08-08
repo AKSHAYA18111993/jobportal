@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Your Job Portal</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .navbar-brand img {
+            height: 2rem;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* Pages */
+        .page {
+            padding: 2rem;
+            min-height: 80vh;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.7)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9022c054-0bd6-4b1f-8e9b-0a2536b2c690.png') no-repeat center center/cover;
+            color: white;
+            padding: 5rem 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .category-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-card img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        /* Job Listings */
+        .filters {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            background-color: var(--light);
+            cursor: pointer;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+            position: relative;
+        }
+
+        .job-company {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .job-company img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .job-company-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-company-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .job-save {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--gray-light);
+        }
+
+        .job-save.saved {
+            color: var(--secondary);
+        }
+
+        .job-body {
+            padding: 1.5rem;
+        }
+
+        .job-description {
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .job-type {
+            padding: 0.25rem 0.75rem;
+            background-color: var(--gray-light);
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .job-type.full-time {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .job-type.part-time {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .job-type.remote {
+            background-color: #ede9fe;
+            color: #5b21b6;
+        }
+
+        /* Job Details */
+        .job-detail-header {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-detail-company {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-detail-company img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-right: 1.5rem;
+        }
+
+        .job-detail-info h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-detail-info p {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .job-detail-meta-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .job-detail-meta-item h3 {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-detail-meta-item p {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .job-detail-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-light);
+        }
+
+        .job-requirements li {
+            margin-bottom: 0.5rem;
+            margin-left: 1.5rem;
+        }
+
+        .apply-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .apply-section h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .file-input {
+            position: relative;
+        }
+
+        .file-input input {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 2px dashed var(--gray-light);
+            border-radius: 0.5rem;
+            transition: border-color 0.3s, background-color 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .file-input-label:hover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .file-input-label i {
+            font-size: 2rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-input-label p {
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            margin-bottom: 1rem;
+        }
+
+        .auth-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-toggle button {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--gray);
+            position: relative;
+        }
+
+        .auth-toggle button.active {
+            color: var(--primary);
+        }
+
+        .auth-toggle button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .auth-message {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .auth-message.error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .auth-message.success {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--gray);
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-items {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--light);
+                padding: 1rem 2rem;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+            }
+
+            .nav-items.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .filter-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-detail-meta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Layout Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mt-4 { margin-top: 2rem; }
+        .mt-5 { margin-top: 3rem; }
+
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .mb-4 { margin-bottom: 2rem; }
+        .mb-5 { margin-bottom: 3rem; }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand" data-page="home">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/704dea24-9d55-4141-b6a9-ec40f295abeb.png" alt="JobPortal Logo">
+            CareerConnect
+        </a>
+        <button class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-items">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="jobs">Job Listings</a>
+            <a href="#" class="nav-link" data-page="login">Login</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section class="page active" id="home">
+        <div class="container">
+            <div class="hero">
+                <h1>Find Your Perfect Job</h1>
+                <p>Browse thousands of job listings from top companies. Get matched with opportunities that fit your skills.</p>
+                <a href="#" class="btn" data-page="jobs">Browse Jobs</a>
+                <a href="#" class="btn btn-outline" data-page="login">Post a Job</a>
+            </div>
+
+            <h2 class="section-title text-center">Popular Categories</h2>
+            <div class="categories">
+                <div class="category-card" data-category="technology">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/daa08540-5abb-4032-ae8d-429057edcb83.png" alt="Technology category icon with circuit board and digital elements">
+                    <h3>Technology</h3>
+                    <p>500+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="finance">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5c0873f1-dd94-4b31-9784-9fa61a34cddf.png" alt="Finance category icon with dollar sign and graph chart">
+                    <h3>Finance</h3>
+                    <p>320+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="healthcare">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c70c2960-94a1-43ec-ad88-9aa6b8deb1d8.png" alt="Healthcare category icon with medical cross and heartbeat line">
+                    <h3>Healthcare</h3>
+                    <p>280+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="education">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/20003be6-4b11-49f3-ade5-dfe7d326c311.png" alt="Education category icon with graduation cap and open book">
+                    <h3>Education</h3>
+                    <p>150+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="marketing">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b3f9930d-81ee-483d-bbcf-8d0a9a354b8f.png" alt="Marketing category icon with megaphone and target bullseye">
+                    <h3>Marketing</h3>
+                    <p>240+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="design">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/aedfb648-42c9-481f-988e-a742abaea511.png" alt="Design category icon with color palette and pen tool">
+                    <h3>Design</h3>
+                    <p>180+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="engineering">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/be46f03d-0783-41c2-b0ab-bc54a795cdd8.png" alt="Engineering gear icon">
+                    <h3>Engineering</h3>
+                    <p>210+ Jobs</p>
+                </div>
+                <div class="category-card" data-category="customer-service">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c4070c05-f07a-416c-ba05-61a56922c243.png" alt="Customer service headset icon">
+                    <h3>Customer Service</h3>
+                    <p>150+ Jobs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Listings Page -->
+    <section class="page" id="jobs">
+        <div class="container">
+            <h1 class="mb-4">Job Listings</h1>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">All Categories</option>
+                            <option value="technology">Technology</option>
+                            <option value="finance">Finance</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="education">Education</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="design">Design</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="location">Location</label>
+                        <select id="location">
+                            <option value="">All Locations</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="delhi">Delhi</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="hyderabad">Hyderabad</option>
+                            <option value="pune">Pune</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn" id="apply-filters">Apply Filters</button>
+            </div>
+
+            <div class="job-grid" id="job-listings">
+                <!-- Job cards will be added dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Details Page -->
+    <section class="page" id="job-details">
+        <div class="container">
+            <div class="job-detail-header">
+                <div class="job-detail-company">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f33d09b1-d7e4-4bff-82e2-eb8fea81e550.png" alt="TechNova Inc. company logo with blue and white colors">
+                    <div class="job-detail-info">
+                        <h1>Senior Frontend Developer</h1>
+                        <p>TechNova Inc. • Bangalore, India</p>
+                        <div class="job-detail-meta">
+                            <div class="job-detail-meta-item">
+                                <h3>Experience</h3>
+                                <p>5+ years</p>
+                            </div>
+                            <div class="job-detail-meta-item">
+                                <h3>Salary Range</h3>
+                                <p>$120,000 - $150,000</p>
+                            </div>
+                            <div class="job-detail-meta-item">
+                                <h3>Job Type</h3>
+                                <p class="job-type full-time">Full-time</p>
+                            </div>
+                            <div class="job-detail-meta-item">
+                                <h3>Date Posted</h3>
+                                <p>2 days ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" id="save-job-btn">Save Job</button>
+            </div>
+
+            <div class="job-detail-content">
+                <h2 class="section-title">Job Description</h2>
+                <p>We are looking for a skilled Senior Frontend Developer to join our product team. You will be responsible for building and maintaining user interfaces for our enterprise applications. You'll work closely with designers, backend developers, and product managers to deliver high-quality, performant, and accessible web applications.</p>
+                
+                <h3 class="mt-4 mb-2">Responsibilities</h3>
+                <ul class="job-requirements">
+                    <li>Develop new user-facing features using modern web technologies</li>
+                    <li>Build reusable components and front-end libraries for future use</li>
+                    <li>Translate designs and wireframes into high-quality code</li>
+                    <li>Optimize components for maximum performance across various devices and browsers</li>
+                    <li>Collaborate with backend developers to integrate APIs and services</li>
+                    <li>Participate in code reviews and provide constructive feedback</li>
+                    <li>Mentor junior developers and share knowledge with the team</li>
+                </ul>
+
+                <h3 class="mt-4 mb-2">Requirements</h3>
+                <ul class="job-requirements">
+                    <li>5+ years of professional experience in frontend development</li>
+                    <li>Strong proficiency in JavaScript, including DOM manipulation</li>
+                    <li>Experience with React.js and its core principles</li>
+                    <li>Familiarity with newer specifications of EcmaScript</li>
+                    <li>Experience with common front-end development tools</li>
+                    <li>Knowledge of isomorphic React is a plus</li>
+                    <li>Familiarity with RESTful APIs and GraphQL</li>
+                    <li>Experience with modern authorization mechanisms</li>
+                    <li>Familiarity with modern front-end build pipelines and tools</li>
+                    <li>Ability to understand business requirements and translate them into technical solutions</li>
+                </ul>
+
+                <h3 class="mt-4 mb-2">Benefits</h3>
+                <ul class="job-requirements">
+                    <li>Competitive salary and equity options</li>
+                    <li>Comprehensive health, dental, and vision insurance</li>
+                    <li>401(k) matching</li>
+                    <li>Flexible work hours and remote work options</li>
+                    <li>Professional development budget</li>
+                    <li>Generous vacation policy</li>
+                    <li>Team retreats and events</li>
+                </ul>
+            </div>
+
+            <div class="apply-section">
+                <h2 class="section-title">Apply for this Position</h2>
+                <form id="application-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="cover-letter">Cover Letter</label>
+                        <textarea id="cover-letter" placeholder="Tell us why you'd be a great fit for this position..."></textarea>
+                    </div>
+                    <div class="form-group file-input">
+                        <label for="resume" class="file-input-label">
+                            <i>📄</i>
+                            <p>Click to upload your resume</p>
+                            <small>PDF, DOC or DOCX (Max 2MB)</small>
+                        </label>
+                        <input type="file" id="resume" accept=".pdf,.doc,.docx">
+                        <div class="file-name" id="resume-name">No file selected</div>
+                    </div>
+                    <button type="submit" class="btn btn-block mt-4">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Register Page -->
+    <section class="page" id="login">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-header">
+                         <div class="auth-toggle">
+                        <button class="active" id="show-login">Login</button>
+                        <button id="show-register">Register</button>
+                    </div>
+                </div>
+
+                <div id="login-form">
+                    <div class="auth-message" id="login-message" style="display: none;"></div>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button class="btn btn-block" id="login-btn">Login</button>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" id="switch-to-register">Register</a></p>
+                    </div>
+                </div>
+
+                <div id="register-form" style="display: none;">
+                    <div class="auth-message" id="register-message" style="display: none;"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="register-firstname">First Name</label>
+                            <input type="text" id="register-firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-lastname">Last Name</label>
+                            <input type="text" id="register-lastname" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <button class="btn btn-block" id="register-btn">Register</button>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" id="switch-to-login">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Sample job data
+        const jobs = [
+            {
+                id: 1,
+                title: "Senior Frontend Developer",
+                company: "TechNova Inc.",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/498e3de6-2884-4ffa-b9aa-6d3f0a73d935.png",
+                location: "Bangalore, India",
+                type: "full-time",
+                category: "technology",
+                salary: "₹12,00,000 - ₹15,00,000",
+                experience: "5+ years",
+                posted: "2 days ago",
+                description: "We're looking for an experienced frontend developer to join our team building enterprise applications. You'll work with React, TypeScript, and modern web technologies."
+            },
+            {
+                id: 2,
+                title: "Financial Analyst",
+                company: "Summit Financial",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b886d06b-93d4-4ab3-8301-190c03badbdb.png",
+                location: "Delhi, India",
+                type: "full-time",
+                category: "finance",
+                salary: "₹9,00,000 - ₹11,00,000",
+                experience: "3+ years",
+                posted: "1 week ago",
+                description: "Seeking a financial analyst to support strategic decision-making through financial modeling, forecasting, and analysis of business performance metrics."
+            },
+            {
+                id: 3,
+                title: "UX Designer",
+                company: "CreativeMinds",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c8d519f4-d7a7-4f49-8241-7a66aa729b10.png",
+                location: "Hyderabad, India",
+                type: "part-time",
+                category: "design",
+                salary: "₹500 - ₹700/hr",
+                experience: "4+ years",
+                posted: "3 days ago",
+                description: "Join our design team to create beautiful, intuitive user experiences for web and mobile applications. Experience with Figma and user research required."
+            },
+            {
+                id: 4,
+                title: "Registered Nurse",
+                company: "City Medical Center",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/84afbd3b-610c-4da3-adae-750b6b0c6b01.png",
+                location: "Chicago, IL",
+                type: "full-time",
+                category: "healthcare",
+                salary: "₹7,50,000 - ₹9,50,000",
+                experience: "2+ years",
+                posted: "5 days ago",
+                description: "Seeking a compassionate RN for our outpatient clinic. Responsibilities include patient assessment, treatment administration, and care coordination."
+            },
+            {
+                id: 5,
+                title: "Marketing Manager",
+                company: "GrowthPath Marketing",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e5b24c1a-3764-4cfa-a89d-970b114600f8.png",
+                location: "Boston, MA",
+                type: "full-time",
+                category: "marketing",
+                salary: "₹8,50,000 - ₹10,50,000",
+                experience: "5+ years",
+                posted: "1 day ago",
+                description: "Lead our marketing team in developing and executing strategies to drive brand awareness and customer acquisition across digital channels."
+            },
+            {
+                id: 6,
+                title: "Backend Engineer (Remote)",
+                company: "CloudScale Technologies",
+                logo: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/34b52ac3-841c-4c6c-9e11-ad1176de0b58.png",
+                location: "remote",
+                type: "remote",
+                category: "technology",
+                salary: "$110,000 - $140,000",
+                experience: "4+ years",
+                posted: "2 weeks ago",
+                description: "Join our distributed team to design and implement scalable backend services using Node.js, Python, and AWS technologies."
+            },
+            {
+                id: 7,
+                title: "Math Teacher",
+                company: "Summit High School",
+                logo: "https://placehold.co/100",
+                location: "Denver, CO",
+                type: "full-time",
+                category: "education",
+                salary: "$55,000 - $75,000",
+                experience: "Bachelor's required",
+                posted: "1 week ago",
+                description: "Full-time high school math teacher position. Experience with Algebra 1, Geometry, and Calculus preferred. State certification required."
+            },
+            {
+                id: 8,
+                title: "DevOps Engineer",
+                company: "ByteSystems",
+                logo: "https://placehold.co/100",
+                location: "Bangalore, India",
+                type: "full-time",
+                category: "technology",
+                salary: "$130,000 - $160,000",
+                experience: "4+ years",
+                posted: "4 days ago",
+                description: "Looking for a DevOps engineer to help build and maintain our CI/CD pipelines, infrastructure as code, and monitoring systems on AWS."
+            }
+        ];
+
+        // DOM Elements
+        const navItems = document.querySelector('.nav-items');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const jobListingsContainer = document.getElementById('job-listings');
+        const categoryFilter = document.getElementById('category');
+        const locationFilter = document.getElementById('location');
+        const applyFiltersBtn = document.getElementById('apply-filters');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showLoginBtn = document.getElementById('show-login');
+        const showRegisterBtn = document.getElementById('show-register');
+        const switchToRegister = document.getElementById('switch-to-register');
+        const switchToLogin = document.getElementById('switch-to-login');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const loginMessage = document.getElementById('login-message');
+        const registerMessage = document.getElementById('register-message');
+        const saveJobBtn = document.getElementById('save-job-btn');
+        const applicationForm = document.getElementById('application-form');
+        const resumeInput = document.getElementById('resume');
+        const resumeName = document.getElementById('resume-name');
+
+        // Saved jobs in localStorage
+        let savedJobs = JSON.parse(localStorage.getItem('savedJobs')) || [];
+
+        // Initialize the app
+        function init() {
+            renderJobListings(jobs);
+            setupEventListeners();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            hamburger.addEventListener('click', toggleMobileMenu);
+            
+            // Page navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateToPage(link.dataset.page);
+                    setActiveNavLink(link);
+                    closeMobileMenu();
+                });
+            });
+
+            // Job card clicks
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.job-card')) {
+                    const jobId = parseInt(e.target.closest('.job-card').dataset.id);
+                    const job = jobs.find(j => j.id === jobId);
+                    if (job) {
+                        navigateToJobDetails(job);
+                    }
+                }
+            });
+
+            // Filter jobs
+            applyFiltersBtn.addEventListener('click', filterJobs);
+
+            // Auth form toggles
+            showLoginBtn.addEventListener('click', showLogin);
+            showRegisterBtn.addEventListener('click', showRegister);
+            switchToRegister.addEventListener('click', showRegister);
+            switchToLogin.addEventListener('click', showLogin);
+
+            // Auth form submissions
+            loginBtn.addEventListener('click', handleLogin);
+            registerBtn.addEventListener('click', handleRegister);
+
+            // Save job
+            saveJobBtn.addEventListener('click', toggleSaveJob);
+
+            // Resume file input
+            resumeInput.addEventListener('change', updateResumeName);
+
+            // Application form submission
+            applicationForm.addEventListener('submit', handleApply);
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            hamburger.classList.toggle('active');
+            navItems.classList.toggle('active');
+        }
+
+        // Close mobile menu
+        function closeMobileMenu() {
+            hamburger.classList.remove('active');
+            navItems.classList.remove('active');
+        }
+
+        // Navigate to page
+        function navigateToPage(pageId) {
+            // If navigating to jobs, make sure we show the listings not details
+            if (pageId === 'jobs') {
+                document.getElementById('job-details').classList.remove('active');
+            }
+            
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active nav link
+        function setActiveNavLink(activeLink) {
+            navLinks.forEach(link => {
+                if (link === activeLink) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Render job listings
+        function renderJobListings(jobsToRender) {
+            jobListingsContainer.innerHTML = '';
+            
+            jobsToRender.forEach(job => {
+                const isSaved = savedJobs.includes(job.id);
+                
+                const jobCard = document.createElement('div');
+                jobCard.className = 'job-card';
+                jobCard.dataset.id = job.id;
+                jobCard.innerHTML = `
+                    <div class="job-header">
+                        <div class="job-company">
+                            <img src="${job.logo}" alt="${job.company} company logo">
+                            <div class="job-company-info">
+                                <h3>${job.company}</h3>
+                                <p>${job.location}</p>
+                            </div>
+                        </div>
+                        <h2 class="job-title">${job.title}</h2>
+                        <div class="job-meta">
+                            <span>💰 ${job.salary}</span>
+                            <span>🕒 ${job.experience}</span>
+                            <span>📅 ${job.posted}</span>
+                        </div>
+                        <button class="job-save ${isSaved ? 'saved' : ''}" data-id="${job.id}">
+                            ${isSaved ? '★' : '☆'}
+                        </button>
+                    </div>
+                    <div class="job-body">
+                        <p class="job-description">${job.description}</p>
+                    </div>
+                    <div class="job-footer">
+                        <span class="job-type ${job.type === 'full-time' ? 'full-time' : 
+                                           job.type === 'part-time' ? 'part-time' : 'remote'}">
+                            ${job.type.replace('-', ' ')}
+                        </span>
+                        <a href="#" class="btn">View Details</a>
+                    </div>
+                `;
+                
+                jobListingsContainer.appendChild(jobCard);
+            });
+
+            // Add event listeners to save buttons
+            document.querySelectorAll('.job-save').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const jobId = parseInt(btn.dataset.id);
+                    toggleJobSave(jobId, btn);
+                });
+            });
+        }
+
+        // Filter jobs based on selected filters
+        function filterJobs() {
+            const categoryValue = categoryFilter.value;
+            const locationValue = locationFilter.value;
+            
+            let filteredJobs = jobs;
+            
+            if (categoryValue) {
+                filteredJobs = filteredJobs.filter(job => job.category === categoryValue);
+            }
+            
+            if (locationValue) {
+                filteredJobs = filteredJobs.filter(job => job.location.toLowerCase().includes(locationValue.toLowerCase()));
+            }
+            
+            renderJobListings(filteredJobs);
+        }
+
+        // Navigate to job details
+        function navigateToJobDetails(job) {
+            const detailsPage = document.getElementById('job-details');
+            
+            // Update the job details page with the selected job data
+            // In a real app, we would have a more dynamic way to do this
+            // For our demo, we've hardcoded one job's details
+            
+            // Show the details page
+            pages.forEach(page => page.classList.remove('active'));
+            detailsPage.classList.add('active');
+            
+            // Update the save button state
+            saveJobBtn.textContent = savedJobs.includes(job.id) ? 'Saved ✓' : 'Save Job';
+        }
+
+        // Toggle job save
+        function toggleSaveJob() {
+            // For our demo, we're assuming this is for job ID 1
+            const jobId = 1;
+            toggleJobSave(jobId, saveJobBtn);
+            saveJobBtn.textContent = savedJobs.includes(jobId) ? 'Saved ✓' : 'Save Job';
+        }
+
+        // Toggle job save state
+        function toggleJobSave(jobId, button) {
+            const index = savedJobs.indexOf(jobId);
+            
+            if (index === -1) {
+                savedJobs.push(jobId);
+                if (button) button.classList.add('saved');
+            } else {
+                savedJobs.splice(index, 1);
+                if (button) button.classList.remove('saved');
+            }
+            
+            localStorage.setItem('savedJobs', JSON.stringify(savedJobs));
+            
+            if (button) {
+                button.innerHTML = savedJobs.includes(jobId) ? '★' : '☆';
+            }
+        }
+
+        // Show login form
+        function showLogin(e) {
+            if (e) e.preventDefault();
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            showLoginBtn.classList.add('active');
+            showRegisterBtn.classList.remove('active');
+        }
+
+        // Show register form
+        function showRegister(e) {
+            if (e) e.preventDefault();
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            showLoginBtn.classList.remove('active');
+            showRegisterBtn.classList.add('active');
+        }
+
+        // Handle login
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (!email || !password) {
+                showMessage(loginMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            // In a real app, you would make an API call here
+            showMessage(loginMessage, 'Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                navigateToPage('home');
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+                loginMessage.style.display = 'none';
+            }, 1500);
+        }
+
+        // Handle register
+        function handleRegister() {
+            const firstName = document.getElementById('register-firstname').value;
+            const lastName = document.getElementById('register-lastname').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            
+            // Simple validation
+            if (!firstName || !lastName || !email || !password || !confirmPassword) {
+                showMessage(registerMessage, 'Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage(registerMessage, 'Passwords do not match', 'error');
+                return;
+            }
+            
+            // In a real app, you would make an API call here
+            showMessage(registerMessage, 'Registration successful! You can now login.', 'success');
+            
+            // Clear form
+            document.getElementById('register-firstname').value = '';
+            document.getElementById('register-lastname').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm-password').value = '';
+            
+            // Auto-switch to login after delay
+            setTimeout(() => {
+                showLogin();
+                registerMessage.style.display = 'none';
+            }, 2000);
+        }
+
+        // Show auth message
+        function showMessage(element, message, type) {
+            element.textContent = message;
+            element.className = `auth-message ${type}`;
+            element.style.display = 'block';
+        }
+
+        // Update resume file name display
+        function updateResumeName() {
+            if (resumeInput.files.length > 0) {
+                const file = resumeInput.files[0];
+                resumeName.textContent = file.name;
+                
+                // Simple file validation
+                const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!validTypes.includes(file.type)) {
+                    resumeName.textContent += ' (Invalid file type)';
+                    resumeName.style.color = 'var(--error)';
+                    return;
+                }
+                
+                if (file.size > 2 * 1024 * 1024) { // 2MB
+                    resumeName.textContent += ' (File too large)';
+                    resumeName.style.color = 'var(--error)';
+                    return;
+                }
+                
+                resumeName.style.color = 'var(--success)';
+            } else {
+                resumeName.textContent = 'No file selected';
+                resumeName.style.color = 'var(--gray)';
+            }
+        }
+
+        // Handle job application
+        function handleApply(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const resumeFile = resumeInput.files[0];
+            
+            // Simple validation
+            if (!firstName || !lastName || !email || !resumeFile) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Check file type and size again
+            const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!validTypes.includes(resumeFile.type)) {
+                alert('Please upload a PDF, DOC, or DOCX file');
+                return;
+            }
+            
+            if (resumeFile.size > 2 * 1024 * 1024) {
+                alert('File size must be less than 2MB');
+                return;
+            }
+            
+            // In a real app, you would upload the file and submit the form data to a server
+            alert('Application submitted successfully!');
+            applicationForm.reset();
+            resumeName.textContent = 'No file selected';
+            resumeName.style.color = 'var(--gray)';
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
+
